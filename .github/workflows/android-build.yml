@@ -1,0 +1,37 @@
+name: Android Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Build release APK (unsigned)
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        run: ./gradlew :app:assembleRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mohit-music-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        with:
+          name: mohit-music-release-unsigned-apk
+          path: app/build/outputs/apk/release/*.apk

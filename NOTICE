@@ -1,0 +1,20 @@
+Mohit Music
+Copyright (C) 2026 Mohityadav
+Licensed under the GNU General Public License, version 3 or later (see LICENSE).
+
+This program comes with no warranty. It is not affiliated with YouTube or Google.
+
+Third-party components (downloaded by Gradle, under their own licenses and copyrights)
+- NewPipe Extractor (TeamNewPipe): GPL-3.0-or-later  https://github.com/TeamNewPipe/NewPipeExtractor
+- AndroidX, Jetpack Compose, Media3, Room, DataStore, WorkManager: Apache-2.0
+- Kotlin, kotlinx.coroutines: Apache-2.0
+- OkHttp, Okio: Apache-2.0
+- Coil: Apache-2.0
+- Guava: Apache-2.0
+- desugar_jdk_libs_nio: GPL-2.0 with Classpath Exception
+- Mozilla Rhino (via NewPipe Extractor): MPL-2.0
+- jsoup (via NewPipe Extractor): MIT
+- Protocol Buffers (via NewPipe Extractor): BSD-3-Clause
+- nanojson (via NewPipe Extractor): MIT or Apache-2.0
+- JUnit 4 (tests only): EPL-1.0
+- Gradle Wrapper: Apache-2.0
